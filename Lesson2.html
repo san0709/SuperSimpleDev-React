@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+
+        #container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            width: 250px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            margin: 5px 0;
+            color: #333;
+        }
+
+        .product-card p:first-of-type {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #000;
+        }
+
+        .price {
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .price del {
+            color: #888;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .discount-price {
+            font-weight: bold;
+            color: #d9534f;
+            /* Red color for discount */
+        }
+
+        .add-to-cart-button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s;
+        }
+
+        .add-to-cart-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+    </div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function ProductDetails({ description, cost, discount_price, imgSrc }) {
+            return (
+                <div className="product-card">
+                    <img src={imgSrc} width="150px" />
+                    <p>{description}</p>
+
+                    {!discount_price ?
+                        (
+                            <p className="price">Price: ${cost}</p>
+                        )
+                        : (
+                            <p className="price">
+                                <del>Price: ${cost}</del>
+                                <span className="discount-price"> ${discount_price}</span>
+                            </p>
+                        )
+                    }
+                    <div><button className="add-to-cart-button">Add to Cart</button></div>
+                </div>
+            )
+        }
+
+        function App() {
+            return (
+                <>
+                    <ProductDetails description="Cotton Socks" cost="10.90" discount_price="5.25" imgSrc='assest\cotton-socks.png' />
+                    <ProductDetails description="Tennis Ball" cost="6.00" imgSrc='assest\tennis-balls.png' />
+                    <ProductDetails description="Plain T-Shirt" cost="7.99" imgSrc='assest\plain-t-shirt.png' />
+                </>
+            )
+        }
+
+        const container = document.getElementById('container');
+
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+
+</body>
+
+</html>
